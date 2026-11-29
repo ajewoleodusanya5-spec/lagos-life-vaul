@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080a0f"><title>LLV Admin | Access Manager</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="head"><div><p class="eyebrow">LAGOS LIFE VAULT</p><h1>Access <em>Manager</em></h1><p class="sub">Private administrator area</p></div><a href="/" class="back">← Website</a></header>
+    <section class="panel" id="loginPanel">
+      <p class="eyebrow">ADMINISTRATOR SIGN IN</p><h2>Welcome back.</h2>
+      <form id="adminLogin"><label for="adminUsername">Admin username</label><input id="adminUsername" value="admin" autocomplete="username" required><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="gold" type="submit">SIGN IN</button></form>
+      <p class="message" id="loginMessage" aria-live="polite"></p>
+    </section>
+    <section class="dashboard hidden" id="dashboard">
+      <div class="toolbar"><div><p class="eyebrow">MEMBERSHIP CONTROL</p><h2>Generate access</h2></div><button class="quiet" id="logout">Sign out</button></div>
+      <div class="panel">
+        <form id="createMember" class="create-grid">
+          <div><label for="newUsername">Customer username</label><input id="newUsername" minlength="3" maxlength="30" placeholder="e.g. customer01" required></div>
+          <div><label for="tier">Package</label><select id="tier"><option>Classic</option><option>Elite</option><option>Royal</option></select></div>
+          <div><label for="days">Duration (days)</label><input id="days" type="number" min="1" max="3650" value="30" required></div>
+          <button class="gold create-button" type="submit">GENERATE ACCESS KEY</button>
+        </form>
+        <p class="message" id="createMessage" aria-live="polite"></p>
+        <div class="key-result hidden" id="keyResult"><p class="eyebrow">COPY THIS KEY NOW — IT IS SHOWN ONLY ONCE</p><div class="key-line"><code id="generatedKey"></code><button class="copy" id="copyKey" type="button">Copy key</button></div><p class="sub" id="generatedFor"></p></div>
+      </div>
+      <div class="toolbar list-toolbar"><div><p class="eyebrow">CUSTOMER RECORDS</p><h2>Issued memberships</h2></div><button class="quiet" id="refresh">Refresh</button></div>
+      <div class="panel table-wrap"><table><thead><tr><th>Username</th><th>Package</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="membersBody"><tr><td colspan="5">Loading records…</td></tr></tbody></table></div>
+      <p class="footnote">Access keys are stored as hashes. Keep generated keys private and send them only to the intended customer after confirming payment.</p>
+    </section>
+  </main>
+  <script src="/admin/admin.js"></script>
+</body></html>
