@@ -1,34 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080a0f"><title>LLV Admin | Access Manager</title>
-  <link rel="stylesheet" href="/admin/admin.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="LAGOS LIFE VAULT — Lagos Life... Bigger, Better, Bolder!">
+  <title>LAGOS LIFE VAULT | Lagos Luxury Digital Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-  <main class="shell">
-    <header class="head"><div><p class="eyebrow">LAGOS LIFE VAULT</p><h1>Access <em>Manager</em></h1><p class="sub">Private administrator area</p></div><a href="/" class="back">← Website</a></header>
-    <section class="panel" id="loginPanel">
-      <p class="eyebrow">ADMINISTRATOR SIGN IN</p><h2>Welcome back.</h2>
-      <form id="adminLogin"><label for="adminUsername">Admin username</label><input id="adminUsername" value="admin" autocomplete="username" required><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="gold" type="submit">SIGN IN</button></form>
-      <p class="message" id="loginMessage" aria-live="polite"></p>
-    </section>
-    <section class="dashboard hidden" id="dashboard">
-      <div class="toolbar"><div><p class="eyebrow">MEMBERSHIP CONTROL</p><h2>Generate access</h2></div><button class="quiet" id="logout">Sign out</button></div>
-      <div class="panel">
-        <form id="createMember" class="create-grid">
-          <div><label for="newUsername">Customer username</label><input id="newUsername" minlength="3" maxlength="30" placeholder="e.g. customer01" required></div>
-          <div><label for="tier">Package</label><select id="tier"><option>Classic</option><option>Elite</option><option>Royal</option></select></div>
-          <div><label for="days">Duration (days)</label><input id="days" type="number" min="1" max="3650" value="30" required></div>
-          <button class="gold create-button" type="submit">GENERATE ACCESS KEY</button>
-        </form>
-        <p class="message" id="createMessage" aria-live="polite"></p>
-        <div class="key-result hidden" id="keyResult"><p class="eyebrow">COPY THIS KEY NOW — IT IS SHOWN ONLY ONCE</p><div class="key-line"><code id="generatedKey"></code><button class="copy" id="copyKey" type="button">Copy key</button></div><p class="sub" id="generatedFor"></p></div>
+<body class="login-first-screen">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">LL</span><span>LAGOS LIFE <b>VAULT</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a><a href="#membership">Membership</a><a href="#bot">Lagos Life Bot</a><a href="#dashboard">Dashboard</a><a href="#help">Help</a>
+      <button class="nav-login" id="openLogin">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">THE LAGOS LUXURY DIGITAL VAULT</p>
+        <h1>Lagos Life...<br><em>Bigger, Better, Bolder!</em></h1>
+        <p class="hero-copy">A private digital experience inspired by the energy, ambition and unmistakable style of Lagos.</p>
+        <div class="hero-actions"><a class="gold-button" href="#membership">Explore Membership</a><button class="outline-button" id="heroLogin">Member Login</button></div>
+        <div class="hero-note"><span></span> A NEW STANDARD OF DIGITAL EXCLUSIVITY</div>
       </div>
-      <div class="toolbar list-toolbar"><div><p class="eyebrow">CUSTOMER RECORDS</p><h2>Issued memberships</h2></div><button class="quiet" id="refresh">Refresh</button></div>
-      <div class="panel table-wrap"><table><thead><tr><th>Username</th><th>Package</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="membersBody"><tr><td colspan="5">Loading records…</td></tr></tbody></table></div>
-      <p class="footnote">Access keys are stored as hashes. Keep generated keys private and send them only to the intended customer after confirming payment.</p>
+      <div class="hero-bottom"><span>06° 27' N &nbsp; 03° 24' E</span><span>LAGOS, NIGERIA</span></div>
     </section>
+
+    <section class="intro section-wrap">
+      <p class="eyebrow">WELCOME TO YOUR VAULT</p>
+      <h2>More than access.<br><em>It's a lifestyle.</em></h2>
+      <p class="muted">Discover a members-focused digital space designed for people who move with purpose. Explore membership, connect with the Lagos Life experience and manage your account in one place.</p>
+    </section>
+
+    <section class="feature-grid section-wrap">
+      <article class="feature-card"><span class="feature-number">01 / ACCESS</span><div class="feature-icon">◇</div><h3>Private Access</h3><p>Member access is managed with a username and a unique access key.</p></article>
+      <article class="feature-card"><span class="feature-number">02 / MEMBERSHIP</span><div class="feature-icon">✧</div><h3>Exclusive Tiers</h3><p>Explore membership levels and the experience planned for each tier.</p></article>
+      <article class="feature-card"><span class="feature-number">03 / CONTROL</span><div class="feature-icon">⌘</div><h3>Your Dashboard</h3><p>A central place for account details, membership status and updates.</p></article>
+    </section>
+
+    <section class="membership section-wrap" id="membership">
+      <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR EXPERIENCE</p><h2>Membership <em>Privileges</em></h2></div><p class="muted">A preview of the membership experience. Benefits and payment options must be confirmed before launch.</p></div>
+      <div class="tiers">
+        <article class="tier"><p class="tier-label">THE FOUNDATION</p><h3>Classic</h3><p class="tier-desc">Your entry into the Lagos Life Vault experience.</p><div class="tier-line"></div><ul><li>Member account access</li><li>Membership dashboard</li><li>Community updates</li></ul><button class="tier-button" data-tier="Classic">Explore Classic</button></article>
+        <article class="tier featured"><p class="tier-label">THE SIGNATURE</p><h3>Elite</h3><p class="tier-desc">A more elevated digital membership experience.</p><div class="tier-line"></div><ul><li>Everything in Classic</li><li>Priority member updates</li><li>Enhanced profile status</li></ul><button class="tier-button" data-tier="Elite">Explore Elite</button></article>
+        <article class="tier"><p class="tier-label">THE INNER CIRCLE</p><h3>Royal</h3><p class="tier-desc">The premium tier for the boldest Lagos lifestyle.</p><div class="tier-line"></div><ul><li>Everything in Elite</li><li>Premium account status</li><li>Priority support channel</li></ul><button class="tier-button" data-tier="Royal">Explore Royal</button></article>
+      </div>
+    </section>
+
+    <section class="bot-section" id="bot"><div class="bot-inner"><div><p class="eyebrow">THE LAGOS LIFE EXPERIENCE</p><h2>One vault.<br><em>More possibilities.</em></h2><p class="muted">The Lagos Life Bot area is reserved for future Telegram integration. Connection status will only be displayed after the bot is actually configured.</p></div><div class="bot-panel"><div class="bot-orb">LL</div><p class="eyebrow">BOT CONNECTION</p><h3>Integration pending</h3><p class="muted small">Telegram bot not connected yet.</p><span class="status-pill">NOT CONFIGURED</span></div></div></section>
+
+    <section class="dashboard-preview section-wrap" id="dashboard"><p class="eyebrow">YOUR PERSONAL SPACE</p><h2>Your Vault.<br><em>Your Control.</em></h2><p class="muted">Sign in with your username and access key to view your account dashboard. Dashboard access requires the secure backend to be deployed and configured.</p><button class="gold-button" id="dashboardLogin">Open Member Login</button></section>
   </main>
-  <script src="/admin/admin.js"></script>
-</body></html>
+
+  <footer id="help"><div class="footer-main"><a class="brand" href="#"><span class="brand-mark">LL</span><span>LAGOS LIFE <b>VAULT</b></span></a><p class="muted">Lagos Life... Bigger, Better, Bolder!</p><a class="support-link" href="https://wa.me/2349042325071" target="_blank" rel="noopener">WhatsApp Support ↗</a></div><div class="footer-bottom"><span>© <span id="year"></span> LAGOS LIFE VAULT</span><span>MADE FOR THE LAGOS LIFE</span></div></footer>
+
+  <div class="modal open" id="loginModal" aria-hidden="false">
+    <section class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="login-page-brand">LAGOS LIFE VAULT</div>
+      <p class="eyebrow login-page-eyebrow">MEMBER ACCESS</p>
+      <h2 id="loginTitle">Welcome <em>back.</em></h2>
+      <form id="loginForm">
+        <label for="username">Username</label><input id="username" name="username" autocomplete="username" placeholder="Enter your username" required>
+        <label for="accessKey">Access Key</label><input id="accessKey" name="accessKey" type="password" autocomplete="current-password" placeholder="Enter your access key" required>
+        <button class="gold-button full" type="submit">LOGIN</button>
+      </form>
+      <p class="form-message" id="formMessage" aria-live="polite"></p>
+      <div class="login-purchase">
+        <p class="purchase-question">Don't have an Access Key?</p>
+        <p class="purchase-heading">Purchase Here</p>
+        <div class="purchase-options">
+          <a class="purchase-link whatsapp-purchase" href="https://wa.me/2349042325071?text=Hello%2C%20I%20want%20to%20purchase%20a%20LAGOS%20LIFE%20VAULT%20Access%20Key." target="_blank" rel="noopener noreferrer">WhatsApp Purchase</a>
+          
+        </div>
+      </div>
+      <p class="visual-note">Background visuals are illustrative only.</p>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
